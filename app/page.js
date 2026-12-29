@@ -1,4 +1,7 @@
 
+"use client";
+
+import { useState } from "react";
 import Projects from "../components/Projects";
 import Videos from "../components/Videos";
 import { logos } from "../data/logos";
@@ -41,36 +44,88 @@ const testimonials = [
 ];
 
 export default function Home() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const closeMenu = () => setMenuOpen(false);
+
   return (
     <>
-      <nav>
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#services">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#videos">Videos</a>
-        <a href="#results">Results</a>
-        <a href="#education">Education</a>
-        <a href="#contact">Contact</a>
-      </nav>
+      {/* Navigation */}
+      <div className="navbar">
+        <button
+          className="menu-toggle"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle navigation menu"
+          aria-expanded={menuOpen}
+          aria-controls="main-navigation"
+        >
+          {menuOpen ? "✕" : "☰"}
+        </button>
 
+        <nav
+          id="main-navigation"
+          className={menuOpen ? "nav-menu active" : "nav-menu"}
+        >
+          <a href="#home" onClick={closeMenu}>Home</a>
+          <a href="#about" onClick={closeMenu}>About</a>
+          <a href="#services" onClick={closeMenu}>Skills</a>
+          <a href="#projects" onClick={closeMenu}>Projects</a>
+          <a href="#videos" onClick={closeMenu}>Videos</a>
+          <a href="#results" onClick={closeMenu}>Results</a>
+          <a href="#education" onClick={closeMenu}>Education</a>
+          <a href="#contact" onClick={closeMenu}>Contact</a>
+        </nav>
+      </div>
+
+      {/* Hero Section */}
       <section id="home" className="hero">
         <span className="star s1">✧</span>
         <span className="star s2">☆</span>
+
         <div>
-          <p className="eyebrow">Portfolio · Social Media Manager</p>
-          <h1>Sarfaraz <em>Aalam</em></h1>
-          <p>Social Media Manager | Social Media Strategy | Brand Building & Content</p>
-          <a className="btn" href="#projects">View my work</a>
-          <a className="btn ghost" href="#contact">Hire me</a>
+          <p className="eyebrow">
+            Portfolio · Social Media Manager
+          </p>
+
+          <h1>
+            Sarfaraz <em>Aalam</em>
+          </h1>
+
           <p>
-            <a className="btn ghost" href="tel:+919340534177">📞 +91 93405 34177</a>
-            <a className="btn ghost" href="mailto:sarfarazaalam732@gmail.com">✉ Email me</a>
+            Social Media Manager | Social Media Strategy |
+            Brand Building & Content
+          </p>
+
+          <a className="btn" href="#projects">
+            View my work
+          </a>
+
+          <a className="btn ghost" href="#contact">
+            Hire me
+          </a>
+
+          <p>
+            <a className="btn ghost" href="tel:+919340534177">
+              📞 +91 93405 34177
+            </a>
+
+            <a
+              className="btn ghost"
+              href="mailto:sarfarazaalam732@gmail.com"
+            >
+              ✉ Email me
+            </a>
           </p>
         </div>
-        <img className="photo" src="/images/profile-1.jpg" alt="Sarfaraz Alam" />
+
+        <img
+          className="photo"
+          src="/images/profile-1.jpg"
+          alt="Sarfaraz Alam"
+        />
       </section>
 
+      {/* Client Logos */}
       <div className="loop" aria-label="Clients">
         <div className="track">
           {[...logos, ...logos].map((src, i) => (
@@ -79,17 +134,34 @@ export default function Home() {
         </div>
       </div>
 
+      {/* About Section */}
       <section id="about">
         <div className="who">
           <div>
-            <h2>Who <em>I am</em></h2>
-            <p className="big-q">I don’t just post. I build strategies that get brands noticed.</p>
+            <h2>
+              Who <em>I am</em>
+            </h2>
+
+            <p className="big-q">
+              I don’t just post. I build strategies that get brands noticed.
+            </p>
           </div>
+
           <div>
-            <p>Social Media Manager with 5+ years of agency and freelance experience across education, healthcare, fitness, finance and personal brands. I handle everything from strategy and content to execution and monthly reporting.</p>
-            <p>I work with brands in India, the UAE and the USA, as a Meta Business Partner and Google Partner agency.</p>
+            <p>
+              Social Media Manager with 5+ years of agency and freelance
+              experience across education, healthcare, fitness, finance
+              and personal brands. I handle everything from strategy and
+              content to execution and monthly reporting.
+            </p>
+
+            <p>
+              I work with brands in India, the UAE and the USA, as a
+              Meta Business Partner and Google Partner agency.
+            </p>
           </div>
         </div>
+
         <div className="stats">
           <div><b>5+</b>years of experience</div>
           <div><b>30+</b>clients</div>
@@ -97,35 +169,116 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Skills Section */}
       <section id="services">
-        <h2>My <em>skills</em></h2>
+        <h2>
+          My <em>skills</em>
+        </h2>
+
         <div className="sg">
-          <div><span>01</span><h3>Strategy</h3><ul><li>Social media strategy and planning</li><li>Social media management</li><li>Audience engagement and growth</li></ul></div>
-          <div><span>02</span><h3>Creative</h3><ul><li>Graphic design</li><li>Copywriting</li><li>Video editing</li></ul></div>
-          <div><span>03</span><h3>Performance</h3><ul><li>Paid advertising campaigns</li><li>Analytics and performance reporting</li><li>SEO and hashtag research</li><li>Influencer outreach and collaboration</li></ul></div>
+          <div>
+            <span>01</span>
+            <h3>Strategy</h3>
+            <ul>
+              <li>Social media strategy and planning</li>
+              <li>Social media management</li>
+              <li>Audience engagement and growth</li>
+            </ul>
+          </div>
+
+          <div>
+            <span>02</span>
+            <h3>Creative</h3>
+            <ul>
+              <li>Graphic design</li>
+              <li>Copywriting</li>
+              <li>Video editing</li>
+            </ul>
+          </div>
+
+          <div>
+            <span>03</span>
+            <h3>Performance</h3>
+            <ul>
+              <li>Paid advertising campaigns</li>
+              <li>Analytics and performance reporting</li>
+              <li>SEO and hashtag research</li>
+              <li>Influencer outreach and collaboration</li>
+            </ul>
+          </div>
         </div>
       </section>
 
+      {/* Workflow Section */}
       <section id="workflow">
         <h2>Workflow</h2>
+
         <ol className="flow">
-          <li><b>Phase 1</b><div><h3>Brainstorm</h3><p>Explore fresh marketing ideas tailored to your brand.</p></div></li>
-          <li><b>Phase 2</b><div><h3>Planning</h3><p>Understand your business goals, then build a plan that targets your audience.</p></div></li>
-          <li><b>Phase 3</b><div><h3>Teamwork</h3><p>Combine skills and insights to create tailored strategies.</p></div></li>
-          <li><b>Phase 4</b><div><h3>Innovation</h3><p>Use current tools, data and creative ideas to keep your brand ahead.</p></div></li>
+          <li>
+            <b>Phase 1</b>
+            <div>
+              <h3>Brainstorm</h3>
+              <p>
+                Explore fresh marketing ideas tailored to your brand.
+              </p>
+            </div>
+          </li>
+
+          <li>
+            <b>Phase 2</b>
+            <div>
+              <h3>Planning</h3>
+              <p>
+                Understand your business goals, then build a plan
+                that targets your audience.
+              </p>
+            </div>
+          </li>
+
+          <li>
+            <b>Phase 3</b>
+            <div>
+              <h3>Teamwork</h3>
+              <p>
+                Combine skills and insights to create tailored strategies.
+              </p>
+            </div>
+          </li>
+
+          <li>
+            <b>Phase 4</b>
+            <div>
+              <h3>Innovation</h3>
+              <p>
+                Use current tools, data and creative ideas to keep
+                your brand ahead.
+              </p>
+            </div>
+          </li>
         </ol>
       </section>
 
+      {/* Projects */}
       <Projects />
+
+      {/* Videos */}
       <Videos />
 
+      {/* Meta Ads Results */}
       <section id="results">
         <h2>Meta ad results</h2>
+
         <div className="scroll">
           <table>
             <thead>
-              <tr><th>Campaign</th><th>Result</th><th>Cost per result</th><th>Amount spent</th></tr>
+              <tr>
+                <th>Campaign</th>
+                <th>Result</th>
+                <th>Cost per result</th>
+                <th>Amount spent</th>
+              </tr>
             </thead>
+
             <tbody>
               {results.map(([campaign, result, cost, spent]) => (
                 <tr key={campaign}>
@@ -143,11 +296,14 @@ export default function Home() {
       {/* Scrollable Testimonials */}
       <section id="testimonials">
         <h2>What clients say</h2>
+
         <div className="testimonial-scroll">
           {testimonials.map((t) => (
             <figure className="card" key={t.name}>
               <div className="star">★★★★★</div>
+
               <p>{t.quote}</p>
+
               <figcaption>
                 {t.image && <img src={t.image} alt="" />}
                 {t.name}
@@ -157,19 +313,52 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Education Section */}
       <section id="education">
         <h2>Education</h2>
+
         <ol className="time">
-          <li><b>2017–2021</b><h3>B.Tech</h3><p>Technocrats Institute of Technology</p></li>
-          <li><b>2015–2017</b><h3>Grade 12</h3><p>Yaddu Bhagat Kisan Intermediate College</p></li>
-          <li><b>2015</b><h3>Grade 10</h3><p>Rama Krishna High School</p></li>
+          <li>
+            <b>2017–2021</b>
+            <h3>B.Tech</h3>
+            <p>Technocrats Institute of Technology</p>
+          </li>
+
+          <li>
+            <b>2015–2017</b>
+            <h3>Grade 12</h3>
+            <p>Yaddu Bhagat Kisan Intermediate College</p>
+          </li>
+
+          <li>
+            <b>2015</b>
+            <h3>Grade 10</h3>
+            <p>Rama Krishna High School</p>
+          </li>
         </ol>
       </section>
 
+      {/* Footer / Contact */}
       <footer id="contact">
-        <h2>Got a project in mind? <em>Let’s talk.</em></h2>
-        <p><a className="big" href="mailto:sarfarazaalam732@gmail.com">sarfarazaalam732@gmail.com</a></p>
-        <p><a href="tel:+919340534177">+91 93405 34177</a></p>
+        <h2>
+          Got a project in mind? <em>Let’s talk.</em>
+        </h2>
+
+        <p>
+          <a
+            className="big"
+            href="mailto:sarfarazaalam732@gmail.com"
+          >
+            sarfarazaalam732@gmail.com
+          </a>
+        </p>
+
+        <p>
+          <a href="tel:+919340534177">
+            +91 93405 34177
+          </a>
+        </p>
+
         <p>LinkedIn: @sarfarazajmabadii</p>
       </footer>
     </>

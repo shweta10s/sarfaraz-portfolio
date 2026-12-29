@@ -1,6 +1,91 @@
 *{box-sizing:border-box}:root{--c:#00b4d8;color-scheme:dark}html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
 body{margin:0;background:#000;color:#fff;font:400 16px/1.6 Sora,system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom,0px)}
-nav{position:sticky;top:0;z-index:5;background:#000e;border-bottom:1px solid #00b4d844;display:flex;gap:4px;overflow-x:auto;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 12px;justify-content:safe center}nav a{color:#fff;text-decoration:none;padding:6px 12px;white-space:nowrap}nav a:hover{color:var(--c)}
+/* Navbar */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: #000e;
+  border-bottom: 1px solid #00b4d844;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: calc(env(safe-area-inset-top, 0px) + 12px) 16px 12px;
+}
+
+.navbar nav {
+  display: flex;
+  gap: 4px;
+  justify-content: safe center;
+  align-items: center;
+  overflow-x: auto;
+}
+
+.navbar nav a {
+  color: #fff;
+  text-decoration: none;
+  padding: 6px 12px;
+  white-space: nowrap;
+}
+
+.navbar nav a:hover {
+  color: var(--c);
+}
+
+/* Hamburger Button */
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 28px;
+  cursor: pointer;
+  padding: 4px 10px;
+}
+
+/* Mobile Navigation */
+@media (max-width: 768px) {
+  .navbar {
+    justify-content: flex-end;
+    padding: calc(env(safe-area-inset-top, 0px) + 10px) 16px 10px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .navbar nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 15px;
+    width: 210px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 10px;
+    background: #06101f;
+    border: 1px solid #2f8bff;
+    border-radius: 10px;
+    overflow: visible;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  }
+
+  .navbar nav.active {
+    display: flex;
+  }
+
+  .navbar nav a {
+    display: block;
+    width: 100%;
+    padding: 12px 15px;
+  }
+
+  .navbar nav a:hover {
+    color: #2f8bff;
+  }
+}
 section,footer{max-width:1100px;margin:auto;padding:64px 20px}h1{font-size:clamp(2.6rem,7vw,5rem);line-height:1.05;margin:0 0 16px;background:linear-gradient(100deg,#fff 40%,var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}h2{font-size:clamp(1.8rem,4vw,2.6rem);text-align:center;margin:0 0 32px}h2:after{content:"";display:block;width:60px;height:4px;background:var(--c);margin:8px auto}h3{margin:6px 0}p{color:#b7c3c9;margin:0 0 10px}
 img{max-width:100%;display:block}.hero{display:flex;flex-wrap:wrap-reverse;gap:40px;align-items:center;justify-content:center}.hero>div{flex:1 1 320px}.photo{width:min(270px,70vw);aspect-ratio:1;object-fit:cover;object-position:top;border-radius:50%;border:3px solid var(--c);box-shadow:0 0 60px #00b4d877}
 .btn{display:inline-block;background:var(--c);color:#000;font:600 1rem Sora,sans-serif;padding:11px 24px;border-radius:40px;border:1px solid var(--c);text-decoration:none;margin:6px 8px 6px 0;cursor:pointer}.ghost{background:none;color:var(--c)}
